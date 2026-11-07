@@ -3,4 +3,4 @@
 Cargo.lock
 *.log
 .DS_Store
-\nproviders.json
+providers.json
