@@ -1,0 +1,38 @@
+#!/usr/bin/expect -f
+set timeout 30
+
+spawn cargo run
+expect "Launching UI..."
+
+# Give it a moment to render the TUI
+sleep 1
+
+# Press 'i' to enter command mode
+send "i"
+sleep 0.5
+
+# Change provider to Groq for faster generation
+send "/provider Groq\r"
+sleep 1
+
+# Enter command mode again
+send "i"
+sleep 0.5
+
+# Send the instruction to create a python project
+send "use execute_command to mkdir -p /tmp/botcoder_test && cd /tmp/botcoder_test && touch main.py && echo 'print(\"hello botcoder\")' > main.py\r"
+
+# Wait for the tool execution result
+expect {
+    "Tool result" {
+        send "\033"
+        sleep 0.5
+        send "i"
+        send "/quit\r"
+        expect eof
+    }
+    timeout {
+        puts "Timeout waiting for tool result"
+        exit 1
+    }
+}
