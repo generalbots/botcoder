@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/manifest.json">
+  <title>General Bots Vibe CLI</title>
+  <style>
+    :root { color-scheme: dark; --bg:#111; --panel:#1b1b1f; --fg:#eee; --muted:#888; --accent:#6cf; }
+    body { margin:0; font-family: ui-monospace, Menlo, monospace; background:var(--bg); color:var(--fg); }
+    header { padding: 12px 16px; border-bottom: 1px solid #333; display:flex; gap:12px; align-items:center; }
+    main { display:grid; grid-template-columns: 280px 1fr; height: calc(100vh - 50px); }
+    aside { border-right:1px solid #333; overflow:auto; padding:8px; }
+    section { display:flex; flex-direction:column; }
+    #log { flex:1; overflow:auto; padding:12px; white-space:pre-wrap; }
+    form { display:flex; border-top:1px solid #333; }
+    input { flex:1; background:var(--panel); color:var(--fg); border:0; padding:12px; font:inherit; }
+    button { background:var(--accent); color:#000; border:0; padding:0 18px; font:inherit; cursor:pointer; }
+    .item { padding:6px; cursor:pointer; border-radius:4px; }
+    .item:hover { background:var(--panel); }
+    .muted { color:var(--muted); }
+  </style>
+</head>
+<body>
+<header>
+  <strong>General Bots Vibe CLI</strong>
+  <span id="status" class="muted">enter a token</span>
+  <input id="token" placeholder="bearer token" style="margin-left:auto;width:240px;background:#1b1b1f;border:1px solid #333;padding:6px">
+</header>
+<main>
+  <aside>
+    <button id="new" style="width:100%;margin-bottom:8px">New session</button>
+    <div id="sessions"></div>
+  </aside>
+  <section>
+    <div id="log" class="muted">Select or create a session.</div>
+    <form id="composer">
+      <input id="prompt" placeholder="Ask the agent…" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</main>
+<script>
+const state = { token: sessionStorage.getItem('vibe-token') || '', session: null };
+const tokenInput = document.getElementById('token');
+tokenInput.value = state.token;
+tokenInput.onchange = () => { state.token = tokenInput.value.trim(); sessionStorage.setItem('vibe-token', state.token); loadSessions(); };
+
+function headers() { return { 'content-type': 'application/json', authorization: 'Bearer ' + state.token }; }
+function log(text) { const el = document.getElementById('log'); el.classList.remove('muted'); el.textContent += text + '\n'; el.scrollTop = el.scrollHeight; }
+
+async function loadSessions() {
+  if (!state.token) return;
+  const response = await fetch('/api/sessions', { headers: headers() });
+  if (!response.ok) { document.getElementById('status').textContent = 'auth failed'; return; }
+  const data = await response.json();
+  const list = document.getElementById('sessions');
+  list.textContent = '';
+  for (const session of data.sessions) {
+    const item = document.createElement('div');
+    item.className = 'item';
+    item.textContent = (session.title || session.id.slice(0, 8)) + ' · ' + session.model;
+    item.onclick = () => openSession(session.id);
+    list.appendChild(item);
+  }
+  document.getElementById('status').textContent = data.sessions.length + ' session(s)';
+}
+
+async function openSession(id) {
+  state.session = id;
+  const response = await fetch('/api/sessions/' + id, { headers: headers() });
+  if (!response.ok) return;
+  const session = await response.json();
+  const logEl = document.getElementById('log');
+  logEl.textContent = '';
+  for (const message of session.messages) log('[' + message.role + '] ' + message.content);
+}
+
+document.getElementById('new').onclick = async () => {
+  const response = await fetch('/api/sessions', { method: 'POST', headers: headers(), body: '{}' });
+  if (!response.ok) return;
+  const data = await response.json();
+  await loadSessions();
+  openSession(data.id);
+};
+
+document.getElementById('composer').onsubmit = async (event) => {
+  event.preventDefault();
+  const input = document.getElementById('prompt');
+  const prompt = input.value.trim();
+  if (!prompt || !state.session) return;
+  input.value = '';
+  log('[you] ' + prompt);
+  const response = await fetch('/api/sessions/' + state.session + '/messages', {
+    method: 'POST', headers: headers(), body: JSON.stringify({ content: prompt })
+  });
+  if (!response.ok) { log('error: ' + response.status); return; }
+  const data = await response.json();
+  log('[assistant] ' + data.content);
+};
+
+loadSessions();
+</script>
+</body>
+</html>

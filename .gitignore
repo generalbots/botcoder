@@ -1,6 +1,22 @@
-/target
+# Rust
+/target/
+desktop/target/
+
+# Local state and secrets
+.vibe/
 .env
-Cargo.lock
-*.log
-.DS_Store
+.env.*
+!.env.example
 providers.json
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp

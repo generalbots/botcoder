@@ -1,0 +1,41 @@
+# Gitleaks configuration for the General Bots Vibe CLI.
+#
+# The default rules stay enabled. Suppressions below are narrow, path-scoped and
+# documented; never use an allowlist to hide a live credential. Rotate first,
+# then record why the historical hit is dead in SECURITY.md.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Documented placeholders and examples only."
+paths = [
+  '''^\.env\.example$''',
+  '''^providers\.example\.json$''',
+  '''^README\.md$''',
+  '''^sdk/README\.md$''',
+  '''^tests/fixtures/''',
+  '''^issues/''',
+]
+
+[[allowlists]]
+description = "Explicit placeholder values used in docs and tests."
+regexTarget = "match"
+regexes = [
+  '''sk-test-placeholder''',
+  '''your-api-key''',
+  '''example-token''',
+  '''REDACTED''',
+  '''<token>''',
+  '''<api-key>''',
+]
+
+[[rules]]
+id = "generic-api-key"
+[[rules.allowlists]]
+description = "Configuration examples and tests use fake keys only."
+paths = [
+  '''^\.env\.example$''',
+  '''^providers\.example\.json$''',
+  '''^tests/fixtures/''',
+]

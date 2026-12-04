@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gpt-4o",
+    "display_name": "GPT-4o",
+    "provider": "openai",
+    "context_window": 128000,
+    "max_output": 16384,
+    "input_cost_per_million": 2.5,
+    "output_cost_per_million": 10.0,
+    "capabilities": { "tools": true, "streaming": true, "vision": true, "reasoning": false, "json_mode": true }
+  },
+  {
+    "id": "gpt-4.1",
+    "display_name": "GPT-4.1",
+    "provider": "openai",
+    "context_window": 1000000,
+    "max_output": 32768,
+    "input_cost_per_million": 2.0,
+    "output_cost_per_million": 8.0,
+    "capabilities": { "tools": true, "streaming": true, "vision": true, "reasoning": true, "json_mode": true }
+  },
+  {
+    "id": "claude-sonnet-4-20250514",
+    "display_name": "Claude Sonnet 4",
+    "provider": "anthropic",
+    "context_window": 200000,
+    "max_output": 16384,
+    "input_cost_per_million": 3.0,
+    "output_cost_per_million": 15.0,
+    "capabilities": { "tools": true, "streaming": true, "vision": true, "reasoning": true, "json_mode": false }
+  },
+  {
+    "id": "claude-opus-4-20250514",
+    "display_name": "Claude Opus 4",
+    "provider": "anthropic",
+    "context_window": 200000,
+    "max_output": 16384,
+    "input_cost_per_million": 15.0,
+    "output_cost_per_million": 75.0,
+    "capabilities": { "tools": true, "streaming": true, "vision": true, "reasoning": true, "json_mode": false }
+  },
+  {
+    "id": "deepseek-chat",
+    "display_name": "DeepSeek Chat",
+    "provider": "deepseek",
+    "context_window": 128000,
+    "max_output": 8192,
+    "input_cost_per_million": 0.27,
+    "output_cost_per_million": 1.1,
+    "capabilities": { "tools": true, "streaming": true, "vision": false, "reasoning": false, "json_mode": true }
+  },
+  {
+    "id": "deepseek-reasoner",
+    "display_name": "DeepSeek Reasoner",
+    "provider": "deepseek",
+    "context_window": 128000,
+    "max_output": 8192,
+    "input_cost_per_million": 0.55,
+    "output_cost_per_million": 2.19,
+    "capabilities": { "tools": false, "streaming": true, "vision": false, "reasoning": true, "json_mode": false }
+  },
+  {
+    "id": "grok-4",
+    "display_name": "Grok 4",
+    "provider": "xai",
+    "context_window": 256000,
+    "max_output": 16384,
+    "input_cost_per_million": 3.0,
+    "output_cost_per_million": 15.0,
+    "capabilities": { "tools": true, "streaming": true, "vision": true, "reasoning": true, "json_mode": true }
+  },
+  {
+    "id": "kimi-k2-0711-preview",
+    "display_name": "Kimi K2",
+    "provider": "moonshot",
+    "context_window": 256000,
+    "max_output": 8192,
+    "input_cost_per_million": 0.6,
+    "output_cost_per_million": 2.5,
+    "capabilities": { "tools": true, "streaming": true, "vision": false, "reasoning": false, "json_mode": true }
+  },
+  {
+    "id": "gemini-2.0-flash",
+    "display_name": "Gemini 2.0 Flash",
+    "provider": "google",
+    "context_window": 1000000,
+    "max_output": 8192,
+    "input_cost_per_million": 0.1,
+    "output_cost_per_million": 0.4,
+    "capabilities": { "tools": true, "streaming": true, "vision": true, "reasoning": false, "json_mode": true }
+  },
+  {
+    "id": "mistral-large-latest",
+    "display_name": "Mistral Large",
+    "provider": "mistral",
+    "context_window": 128000,
+    "max_output": 8192,
+    "input_cost_per_million": 2.0,
+    "output_cost_per_million": 6.0,
+    "capabilities": { "tools": true, "streaming": true, "vision": false, "reasoning": false, "json_mode": true }
+  },
+  {
+    "id": "qwen2.5-coder",
+    "display_name": "Qwen 2.5 Coder (local)",
+    "provider": "local",
+    "context_window": 32768,
+    "max_output": 8192,
+    "input_cost_per_million": 0.0,
+    "output_cost_per_million": 0.0,
+    "capabilities": { "tools": true, "streaming": true, "vision": false, "reasoning": false, "json_mode": false }
+  },
+  {
+    "id": "llama3.1-70b",
+    "display_name": "Llama 3.1 70B (local)",
+    "provider": "local",
+    "context_window": 131072,
+    "max_output": 8192,
+    "input_cost_per_million": 0.0,
+    "output_cost_per_million": 0.0,
+    "capabilities": { "tools": true, "streaming": true, "vision": false, "reasoning": false, "json_mode": false }
+  },
+  {
+    "id": "kilo-auto/free",
+    "display_name": "Kilo Auto Free",
+    "provider": "kilo",
+    "context_window": 1000000,
+    "max_output": 65536,
+    "input_cost_per_million": 0.0,
+    "output_cost_per_million": 0.0,
+    "capabilities": { "tools": true, "streaming": true, "vision": false, "reasoning": true, "json_mode": true }
+  },
+  {
+    "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "display_name": "Nemotron 3 Ultra (free)",
+    "provider": "kilo",
+    "context_window": 1000000,
+    "max_output": 65536,
+    "input_cost_per_million": 0.0,
+    "output_cost_per_million": 0.0,
+    "capabilities": { "tools": true, "streaming": true, "vision": false, "reasoning": true, "json_mode": true }
+  },
+  {
+    "id": "deepseek/deepseek-v4.1-flash-1017-free",
+    "display_name": "DeepSeek V4.1 Flash 1017 (free)",
+    "provider": "tokenrouter",
+    "context_window": 1000000,
+    "max_output": 384000,
+    "input_cost_per_million": 0.0,
+    "output_cost_per_million": 0.0,
+    "capabilities": { "tools": true, "streaming": true, "vision": true, "reasoning": true, "json_mode": true }
+  }
+]

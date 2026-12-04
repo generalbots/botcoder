@@ -1,0 +1,11 @@
+{
+  "name": "General Bots Vibe CLI",
+  "short_name": "Vibe",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#66ccff",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

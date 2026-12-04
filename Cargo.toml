@@ -1,7 +1,21 @@
 [package]
 name = "botcoder"
-version = "0.1.0"
+version = "0.3.0"
 edition = "2021"
+description = "General Bots Vibe CLI — terminal AI coding agent with multi-provider streaming, sessions, permissions and native tools"
+license = "MIT"
+
+[lib]
+name = "botcoder"
+path = "src/lib.rs"
+
+[[bin]]
+name = "vibe"
+path = "src/main.rs"
+
+[[bin]]
+name = "botcoder"
+path = "src/bin/botcoder.rs"
 
 [dependencies]
 tokio = { version = "1.42", features = ["full"] }
@@ -11,8 +25,7 @@ serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 async-trait = "0.1.89"
 dotenvy = "0.15.7"
-color-eyre = "0.6.5"
 crossterm = "0.29.0"
 ratatui = "0.29.0"
 futures = "0.3"
-regex = "1.10"
+axum = "0.7"

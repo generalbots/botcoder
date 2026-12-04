@@ -1,0 +1,20 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "General Bots Vibe CLI", "version": "0.3.0" },
+  "paths": {
+    "/health": { "get": { "summary": "Health check" } },
+    "/api/sessions": {
+      "get": { "summary": "List sessions" },
+      "post": { "summary": "Create a session" }
+    },
+    "/api/sessions/{id}": {
+      "get": { "summary": "Read a session" },
+      "delete": { "summary": "Delete a session" }
+    },
+    "/api/sessions/{id}/messages": { "post": { "summary": "Send a message" } },
+    "/api/sessions/{id}/stream": { "get": { "summary": "Stream a reply over SSE" } },
+    "/api/models": { "get": { "summary": "List the model catalog" } },
+    "/api/tools": { "get": { "summary": "List tools" } },
+    "/openapi.json": { "get": { "summary": "OpenAPI document" } }
+  }
+}

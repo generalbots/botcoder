@@ -1,0 +1,55 @@
+{
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/models",
+      "summary": "List the model catalog"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions",
+      "summary": "List sessions"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "summary": "Create a session"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sessions/{id}",
+      "summary": "Delete a session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/{id}",
+      "summary": "Read a session"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/{id}/messages",
+      "summary": "Send a message"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/{id}/stream",
+      "summary": "Stream a reply over SSE"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tools",
+      "summary": "List tools"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "summary": "Health check"
+    },
+    {
+      "method": "GET",
+      "path": "/openapi.json",
+      "summary": "OpenAPI document"
+    }
+  ],
+  "sha256": "b51944ef412bda2dabf9aba2f7a1dfad8ff4b0e6a63a3e425061232dc3993fc6"
+}
